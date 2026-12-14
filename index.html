@@ -47,6 +47,8 @@ summary:hover{background:#efece1;border-radius:.55rem}
 .reference button:focus-visible,.verse-preview:focus-visible{outline:2px solid #a9671b;outline-offset:2px}
 .verse-preview{position:absolute;z-index:2;inset:100% auto auto 0;width:min(28rem,75vw);max-height:18rem;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid #8c9d87;border-radius:.35rem;padding:.85rem 1rem;box-shadow:0 .35rem 1rem #202b2828}
 .verse-preview p,.verse-line{display:block;margin:.45rem 0}.verse-preview strong{color:#3f5c4d}.verse-preview a{display:inline-block;margin-top:.4rem}
+.isaiah-source{display:block;margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--line)}
+.isaiah-source a+a{margin-left:.8rem}
 @media(max-width:800px){.refs{position:relative}.reference{position:static}.verse-preview{width:min(28rem,100%);left:0}}
 h3{font-size:1.35rem;margin:.2rem 0 .5rem}
 blockquote{padding:0 0 0 1rem;margin:.4rem 0 1rem;border-left:2px solid #ad8964;max-width:72ch}blockquote p{margin:.6rem 0}
@@ -74,6 +76,21 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color
 const events = JSON.parse(document.getElementById('events').textContent);
 const scripturePreviews = JSON.parse(document.getElementById('scripture-data').textContent);
 const inlineScripturePreviews = JSON.parse(document.getElementById('inline-scripture-data').textContent);
+const isaiahContext = {
+  4: 'Gileadi reads this chapter as the survival of a holy remnant through a time of judgment.',
+  10: 'Gileadi reads Assyria as an instrument of judgment that is itself held accountable.',
+  19: 'Gileadi contrasts Egypt’s internal collapse with the deliverance of those who keep covenant with Jehovah.',
+  20: 'Gileadi connects Isaiah’s three-year warning with Assyria’s subjugation of Egypt.',
+  28: 'Gileadi connects Ephraim’s downfall with its leaders’ self-deception and rejection of revelation.',
+  33: 'Gileadi contrasts the protection of the righteous with the destruction that accompanies Jehovah’s coming.',
+  35: 'Gileadi reads the blossoming desert and the healing of the people as signs of a new exodus to Zion.',
+  37: 'Gileadi emphasizes Hezekiah’s intercession and Jerusalem’s deliverance from the Assyrian siege.',
+  42: 'Gileadi contrasts the servant’s mission to bring light and deliverance with the captivity of those who reject it.',
+  49: 'Gileadi sees the rejected servant receiving power to restore Israel and lead its return.',
+  50: 'Gileadi contrasts the servant’s endurance amid opposition with the self-reliance of his opponents.',
+  51: 'Gileadi reads Jehovah’s arm as the empowered servant who leads a deliverance to Zion.',
+  52: 'Gileadi connects Zion’s restoration with the servant, the watchmen, and a new exodus.',
+};
 const periods = [
   ['signs', 'Preparatory signs', event => event.i <= 6],
   ['seal', 'The Seventh Seal', event => (event.i >= 7 && event.i <= 17) || event.i === 50],
@@ -113,7 +130,9 @@ function addScripturePreview(parent, entry, label, id, inline = false) {
     trigger.setAttribute('aria-controls', panel.id);
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-label', entry.label);
+    const isaiah = entry.label.match(/^Isaiah (\d+)(?=[:\s–-]|$)/);
     if (label !== entry.label) add(panel, 'strong', entry.label);
+    if (isaiah) add(panel, 'span', 'King James Version', 'verse-line');
     if (entry.note) add(panel, 'span', entry.note, 'verse-line');
     for (const [number, verse] of entry.verses ?? []) {
       const line = add(panel, 'span', '', 'verse-line');
@@ -121,9 +140,21 @@ function addScripturePreview(parent, entry, label, id, inline = false) {
       add(line, 'span', verse);
     }
     if (entry.url) {
-      const source = link(panel, entry.linkLabel ?? (entry.more ? 'Read the full passage' : 'Open scripture source'), entry.url);
+      const source = link(panel, isaiah ? 'Open KJV passage' : (entry.linkLabel ?? (entry.more ? 'Read the full passage' : 'Open scripture source')), entry.url);
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
+    }
+    if (isaiah) {
+      const chapter = Number(isaiah[1]);
+      const context = add(panel, 'span', '', 'isaiah-source');
+      add(context, 'strong', 'Isaiah Explained');
+      if (isaiahContext[chapter]) add(context, 'span', isaiahContext[chapter], 'verse-line');
+      const base = 'https://www.isaiahexplained.com/';
+      for (const [caption, path] of [['Isaiah Institute Translation', 'chapter/'], ['Apocalyptic Commentary', 'commentary/']]) {
+        const source = link(context, caption, base + path + chapter);
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+      }
     }
 
     let hovered = false, pinned = false, focused = false, dismissed = false;
