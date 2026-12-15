@@ -70,6 +70,9 @@ summary:hover{background:#efece1;border-radius:.55rem}
 .isaiah-source a+a{margin-left:.8rem}
 @media(max-width:800px){.refs{position:relative}.reference{position:static}.verse-preview{width:min(28rem,100%);left:0}}
 h3{font-size:1.35rem;margin:.2rem 0 .5rem}
+.event-illustration{max-width:50rem;margin:.75rem 0 1.2rem}
+.event-illustration img{display:block;width:100%;height:auto;border-radius:.45rem}
+.event-illustration figcaption{margin-top:.45rem;color:var(--muted);font-size:.81rem}
 blockquote{padding:0 0 0 1rem;margin:.4rem 0 1rem;border-left:2px solid #ad8964;max-width:72ch}blockquote p{margin:.6rem 0}
 .links{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;font-size:.88rem}
 footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color:var(--muted);font-size:.9rem}
@@ -257,6 +260,17 @@ function addEvent(track, event) {
     add(content, 'div', event.status, 'status');
     addReferences(content, event);
     add(content, 'h3', event.label);
+    if (event.i === 35) {
+      const figure = add(content, 'figure', '', 'event-illustration');
+      const image = add(figure, 'img');
+      image.src = './assets/two-witnesses-ascend-modern-jerusalem.webp';
+      image.alt = 'Two robed witnesses ascend into a bright cloud above a modern Jerusalem street, as Orthodox Jewish and other residents look up near an imagined temple precinct.';
+      image.width = 1200;
+      image.height = 800;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      add(figure, 'figcaption', 'AI-generated illustration of Revelation 11:11–13, set in an imagined future Jerusalem.');
+    }
     const excerpt = add(content, 'blockquote');
     excerpt.cite = event.url;
     for (const [index, paragraph] of event.paras.entries()) {
