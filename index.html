@@ -72,6 +72,14 @@ summary:hover{background:#efece1;border-radius:.55rem}
 h3{font-size:1.35rem;margin:.2rem 0 .5rem}
 .event-illustration{max-width:50rem;margin:.75rem 0 1.2rem}
 .event-illustration img{display:block;width:100%;height:auto;border-radius:.45rem}
+.event-illustration-trigger{display:block;width:100%;padding:0;border:0;border-radius:.45rem;background:transparent;cursor:zoom-in}
+.event-illustration-trigger:focus-visible,.illustration-close:focus-visible{outline:3px solid #a9671b;outline-offset:4px}
+.illustration-viewer{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:.75rem;border:0;background:#141414;color:#fff;overflow:hidden}
+.illustration-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.5rem}
+.illustration-viewer::backdrop{background:#141414}
+.illustration-viewer img{width:100%;height:100%;min-height:0;object-fit:contain}
+.illustration-close{justify-self:end;min-height:44px;padding:.45rem .8rem;border:1px solid #aaa;border-radius:.4rem;background:#292929;color:inherit;font:inherit;cursor:pointer}
+html:has(.illustration-viewer[open]){overflow:hidden}
 .event-illustration figcaption{margin-top:.45rem;color:var(--muted);font-size:.81rem}
 blockquote{padding:0 0 0 1rem;margin:.4rem 0 1rem;border-left:2px solid #ad8964;max-width:72ch}blockquote p{margin:.6rem 0}
 .links{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;font-size:.88rem}
@@ -262,13 +270,30 @@ function addEvent(track, event) {
     add(content, 'h3', event.label);
     if (event.i === 35) {
       const figure = add(content, 'figure', '', 'event-illustration');
-      const image = add(figure, 'img');
+      const trigger = add(figure, 'button', '', 'event-illustration-trigger');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', 'Expand Two Witnesses illustration');
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      const image = add(trigger, 'img');
       image.src = './assets/two-witnesses-approved.jpg';
       image.alt = 'From a Jewish Quarter rooftop, people watch two witnesses ascend through waves of light as soldiers shield their faces and smoke rises from damaged buildings.';
       image.width = 1536;
       image.height = 1024;
       image.loading = 'lazy';
       image.decoding = 'async';
+
+      const viewer = add(document.body, 'dialog', '', 'illustration-viewer');
+      viewer.setAttribute('aria-label', 'Two Witnesses illustration');
+      const close = add(viewer, 'button', 'Close image', 'illustration-close');
+      close.type = 'button';
+      close.autofocus = true;
+      close.addEventListener('click', () => viewer.close());
+      const expandedImage = add(viewer, 'img');
+      expandedImage.alt = image.alt;
+      trigger.addEventListener('click', () => {
+        expandedImage.src = image.src;
+        viewer.showModal();
+      });
       add(figure, 'figcaption', 'In this AI-generated illustration of Revelation 11:11–13, the two witnesses ascend above an imagined temple complex. The scene shows Gog’s forces recoiling and smoke rising from war-damaged buildings.');
     }
     const excerpt = add(content, 'blockquote');
