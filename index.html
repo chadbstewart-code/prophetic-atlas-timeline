@@ -263,13 +263,13 @@ function addEvent(track, event) {
     if (event.i === 35) {
       const figure = add(content, 'figure', '', 'event-illustration');
       const image = add(figure, 'img');
-      image.src = './assets/two-witnesses-temple-mount.webp';
-      image.alt = 'Two robed witnesses ascend above the Temple Mount plaza as contemporary onlookers look up, with the Kidron Valley and Mount of Olives in the background.';
+      image.src = './assets/two-witnesses-heavenly-call.webp';
+      image.alt = 'Waves of light spread from the cloud as two witnesses ascend. The Dome of the Rock stands apart from the imagined temple, and the Mount of Olives rises beyond the Kidron Valley.';
       image.width = 1200;
       image.height = 800;
       image.loading = 'lazy';
       image.decoding = 'async';
-      add(figure, 'figcaption', 'The Two Witnesses ascend in an imagined future Jerusalem (Revelation 11:11–13). The view looks east from the Temple Mount across the Kidron Valley toward the Mount of Olives. AI-generated illustration.');
+      add(figure, 'figcaption', 'In this AI-generated illustration of Revelation 11:11–13, waves of light represent the heavenly call. The Dome of the Rock stands apart from the imagined temple, with the Mount of Olives beyond the Kidron Valley.');
     }
     const excerpt = add(content, 'blockquote');
     excerpt.cite = event.url;
