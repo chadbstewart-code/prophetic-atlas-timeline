@@ -25,21 +25,18 @@ h2{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;letter-spacing:-.04em;margi
 .span-key li{border-left:4px solid var(--span-color);padding-left:.55rem;font-size:.85rem}
 .span-key li strong{display:block}
 .span-key .span-dates{display:block;color:var(--muted)}
-.timeline-layout{position:relative;padding-left:3rem;padding-right:2.5rem}
+.timeline-layout{position:relative;padding-left:6.2rem;padding-right:5rem}
 .span-rail{position:absolute;top:0;bottom:0;pointer-events:none}
-.prophetic-rail{left:0;width:2.55rem}
-.harvest-rail{right:0;width:2.05rem}
-.time-span{position:absolute;left:var(--lane-position);top:var(--span-top);height:var(--span-height);width:4px;border-radius:3px;background:var(--span-color)}
-.time-span::before,.time-span::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--span-color)}
-.time-span::before{top:0}.time-span::after{bottom:0}
+.prophetic-rail{left:0;width:5.75rem}
+.harvest-rail{right:0;width:4.6rem}
+.time-span{position:absolute;left:var(--lane-position);top:var(--span-top);height:var(--span-height);width:1.02rem;border-radius:.3rem;background:var(--span-color);transform:translateX(-50%);overflow:hidden}
+.time-span-label{display:block;margin:.4rem auto;writing-mode:vertical-rl;white-space:nowrap;color:white;font-size:.68rem;font-weight:700;line-height:1}
 .time-span.follow-on{width:0;border-left:3px dashed var(--span-color);border-radius:0;background:none}
-.time-span.follow-on::before,.time-span.follow-on::after{display:none}
 .time-span.open-ended{background:linear-gradient(to bottom,var(--span-color) 68%,transparent)}
-.time-span.open-ended::after{display:none}
-.time-span.approximate{width:0;border-left:3px dashed var(--span-color);background:none;border-radius:0}
-.time-span.approximate::before,.time-span.approximate::after{display:none}
+.time-span.approximate{border:1px dashed var(--span-color);background:#fcf0e7}
+.time-span.approximate .time-span-label{color:#7d3817}
 .span-key li.approximate{border-left-style:dashed}
-@media(max-width:580px){.timeline-layout{padding-left:1.75rem;padding-right:1.45rem}.prophetic-rail{width:1.45rem}.harvest-rail{width:1.15rem}.time-span{width:3px}.time-span::before,.time-span::after{width:4px;height:4px}}
+@media(max-width:580px){.timeline-layout{padding-left:3.95rem;padding-right:3.2rem}.prophetic-rail{width:3.7rem}.harvest-rail{width:2.95rem}.time-span{width:.67rem}.time-span-label{font-size:.54rem;margin:.3rem auto}}
 .seal-window{margin-top:1rem;padding:clamp(1rem,3vw,1.75rem);background:#ecebdf;border:1px solid var(--line);border-radius:.65rem}
 .seal-window > h3{font-size:1.55rem;margin:0}
 .window-note{max-width:66ch;font-size:.9rem;color:var(--muted);margin:.35rem 0 1.1rem}
@@ -314,11 +311,11 @@ window.addEventListener('hashchange', openEventFromLink);
 openEventFromLink();
 
 const spanDefinitions = [
-  {label:'Daniel · 2,300 days', dates:'Dec 26, 2024 to Apr 13, 2031 · inclusive', start:6, end:18, color:'#326d57'},
-  {label:'Daniel · 1,290 days', dates:'Oct 1, 2027 to Apr 13, 2031 · elapsed', start:7, end:18, color:'#825a25'},
-  {label:'Daniel · 1,260 days of later conflict', dates:'Apr 13, 2031 to Sep 23, 2034 · inclusive', start:18, end:45, color:'#514ca0'},
-  {label:'Daniel · 1,335 days', dates:'Apr 13, 2031 to Dec 7, 2034 · inclusive', start:18, end:49, color:'#9c4651'},
-  {label:'Two Witnesses · 1,260 days of testimony', dates:'Mar 31, 2031 to Sep 11, 2034 · elapsed boundary', start:33, end:34, endAtTop:true, color:'#22668d'},
+  {label:'Daniel · 2,300 days', barLabel:'2,300 days', dates:'Dec 26, 2024 to Apr 13, 2031 · inclusive', start:6, end:18, color:'#326d57'},
+  {label:'Daniel · 1,290 days', barLabel:'1,290 days', dates:'Oct 1, 2027 to Apr 13, 2031 · elapsed', start:7, end:18, color:'#825a25'},
+  {label:'Daniel · 1,260 days of later conflict', barLabel:'1,260 days · Daniel', dates:'Apr 13, 2031 to Sep 23, 2034 · inclusive', start:18, end:45, color:'#514ca0'},
+  {label:'Daniel · 1,335 days', barLabel:'1,335 days', dates:'Apr 13, 2031 to Dec 7, 2034 · inclusive', start:18, end:49, color:'#9c4651'},
+  {label:'Two Witnesses · 1,260 days of testimony', barLabel:'1,260 days · Witnesses', dates:'Mar 31, 2031 to Sep 11, 2034 · elapsed boundary', start:33, end:34, endAtTop:true, color:'#22668d'},
 ];
 const spanKey = document.getElementById('span-key');
 const heading = add(spanKey, 'h2', 'Prophetic time spans');
@@ -334,10 +331,10 @@ add(spanKey, 'p', 'These bars run to the left of the milestones and resize as yo
 link(spanKey, 'Appendix A · Chronology and counting conventions', 'https://docs.google.com/document/d/1CirtBE6jhmFgyxy-Whw0UnR5SUBog31jeg75vo1Z4tQ/edit');
 
 const harvestDefinitions = [
-  {label:'Barley · Firstfruits to Shavuot', dates:'Sunset Apr 13 to the June 1–2, 2031 Day 50 window · Atlas count', start:18, end:29, color:'#a06d04'},
-  {label:'Wheat · gathering', dates:'From the proposed June 2031 commissioning · end open', start:29, end:49, color:'#517c2a', style:'open-ended'},
-  {label:'Fall fruit · ingathering', dates:'Fall 2034 · proposed season, boundaries open', start:36, end:48, color:'#aa4f22', style:'approximate'},
-  {label:'Sukkot · Feast of Tabernacles', dates:'Sep 28–Oct 4, 2034 · begins at sunset Sep 27', start:47, end:47, color:'#ab3678'},
+  {label:'Barley · Firstfruits to Shavuot', barLabel:'Barley harvest', dates:'Sunset Apr 13 to the June 1–2, 2031 Day 50 window · Atlas count', start:18, end:29, color:'#946403'},
+  {label:'Wheat · gathering', barLabel:'Wheat harvest', dates:'From the proposed June 2031 commissioning · end open', start:29, end:49, color:'#517c2a', style:'open-ended'},
+  {label:'Fall fruit · ingathering', barLabel:'Fall ingathering', dates:'Fall 2034 · proposed season, boundaries open', start:36, end:48, color:'#aa4f22', style:'approximate'},
+  {label:'Sukkot · Feast of Tabernacles', barLabel:'Sukkot', dates:'Sep 28–Oct 4, 2034 · begins at sunset Sep 27', start:47, end:47, color:'#ab3678'},
 ];
 const harvestKey = document.getElementById('harvest-seasons');
 add(harvestKey, 'h2', 'Harvest seasons').id = 'harvest-heading';
@@ -359,6 +356,7 @@ const harvestRail = document.getElementById('harvest-rail');
 const bars = [];
 function addSpanBar(rail, span, lane, laneCount) {
   const bar = add(rail, 'div', '', ['time-span', span.style].filter(Boolean).join(' '));
+  if (span.barLabel) add(bar, 'span', span.barLabel, 'time-span-label');
   bar.style.setProperty('--lane-position', ((lane + .5) * 100 / laneCount) + '%');
   bar.style.setProperty('--span-color', span.color);
   bars.push({bar, span, start:document.getElementById('event-' + span.start), end:document.getElementById('event-' + span.end)});
