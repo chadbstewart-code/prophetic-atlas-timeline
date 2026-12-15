@@ -25,8 +25,10 @@ h2{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;letter-spacing:-.04em;margi
 .span-key li{border-left:4px solid var(--span-color);padding-left:.55rem;font-size:.85rem}
 .span-key li strong{display:block}
 .span-key .span-dates{display:block;color:var(--muted)}
-.timeline-layout{position:relative;padding-right:5.5rem}
-.span-rail{position:absolute;inset:0 0 0 auto;width:5rem;pointer-events:none}
+.timeline-layout{position:relative;padding-left:3rem;padding-right:2.5rem}
+.span-rail{position:absolute;top:0;bottom:0;pointer-events:none}
+.prophetic-rail{left:0;width:2.55rem}
+.harvest-rail{right:0;width:2.05rem}
 .time-span{position:absolute;left:var(--lane-position);top:var(--span-top);height:var(--span-height);width:4px;border-radius:3px;background:var(--span-color)}
 .time-span::before,.time-span::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--span-color)}
 .time-span::before{top:0}.time-span::after{bottom:0}
@@ -37,7 +39,7 @@ h2{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;letter-spacing:-.04em;margi
 .time-span.approximate{width:0;border-left:3px dashed var(--span-color);background:none;border-radius:0}
 .time-span.approximate::before,.time-span.approximate::after{display:none}
 .span-key li.approximate{border-left-style:dashed}
-@media(max-width:580px){.timeline-layout{padding-right:3.2rem}.span-rail{width:2.8rem}.time-span{width:3px}.time-span::before,.time-span::after{width:4px;height:4px}}
+@media(max-width:580px){.timeline-layout{padding-left:1.75rem;padding-right:1.45rem}.prophetic-rail{width:1.45rem}.harvest-rail{width:1.15rem}.time-span{width:3px}.time-span::before,.time-span::after{width:4px;height:4px}}
 .seal-window{margin-top:1rem;padding:clamp(1rem,3vw,1.75rem);background:#ecebdf;border:1px solid var(--line);border-radius:.65rem}
 .seal-window > h3{font-size:1.55rem;margin:0}
 .window-note{max-width:66ch;font-size:.9rem;color:var(--muted);margin:.35rem 0 1.1rem}
@@ -87,7 +89,11 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color
 <nav aria-label="Jump to a period"><a href="#signs">Preparatory signs</a><a href="#seal">The Seventh Seal</a><a href="#gathering">Witness &amp; gathering</a><a href="#feasts">Jerusalem &amp; the fall feasts</a><a href="#harvest-seasons">Harvest seasons</a></nav>
 <section id="span-key" class="span-key" aria-labelledby="span-heading"></section>
 <section id="harvest-seasons" class="span-key" aria-labelledby="harvest-heading"></section>
-<div id="timeline-layout" class="timeline-layout"><div id="timeline"></div><div id="span-rail" class="span-rail" aria-hidden="true"></div></div>
+<div id="timeline-layout" class="timeline-layout">
+  <div id="prophetic-rail" class="span-rail prophetic-rail" aria-hidden="true"></div>
+  <div id="timeline"></div>
+  <div id="harvest-rail" class="span-rail harvest-rail" aria-hidden="true"></div>
+</div>
 <noscript>Enable JavaScript to open the interactive timeline. <a href="https://docs.google.com/spreadsheets/d/1lPjLeqD98u-Sn1SwaN0bE8OlgQaYSQpmhJf0DpL8pXc/edit#gid=99011627">Open the source chronology</a>.</noscript>
 <footer>Event descriptions are adapted from the Prophetic Atlas manuscript. Supplementary and unplaced events are available in the source sheet. <a href="https://docs.google.com/spreadsheets/d/1lPjLeqD98u-Sn1SwaN0bE8OlgQaYSQpmhJf0DpL8pXc/edit#gid=99011627">Open source chronology</a></footer>
 </main>
@@ -324,7 +330,7 @@ for (const span of spanDefinitions) {
   add(key, 'strong', span.label);
   add(key, 'span', span.dates, 'span-dates');
 }
-add(spanKey, 'p', 'The bars follow nearby milestones as you open cards. Use the dates above for the proposed boundaries. Bar length varies with the layout. The dashed blue segment represents the 84 hours after the witnesses’ testimony.');
+add(spanKey, 'p', 'These bars run to the left of the milestones and resize as you open cards. Use the dates above for the proposed boundaries. The dashed blue segment represents the 84 hours after the witnesses’ testimony.');
 link(spanKey, 'Appendix A · Chronology and counting conventions', 'https://docs.google.com/document/d/1CirtBE6jhmFgyxy-Whw0UnR5SUBog31jeg75vo1Z4tQ/edit');
 
 const harvestDefinitions = [
@@ -342,26 +348,28 @@ for (const harvest of harvestDefinitions) {
   add(key, 'strong', harvest.label);
   add(key, 'span', harvest.dates, 'span-dates');
 }
-add(harvestKey, 'p', 'The Atlas uses harvest seasons as parallels for stages of gathering. The green wheat bar fades because gathering can continue into the fall. The dashed fall band shows approximate placement.');
+add(harvestKey, 'p', 'Harvest bars run to the right of the milestones. The green wheat bar fades because gathering can continue into the fall. The dashed fall band shows approximate placement.');
 const winepress = add(harvestKey, 'p');
 link(winepress, 'Grape harvest and winepress', 'https://www.churchofjesuschrist.org/study/scriptures/nt/rev/14?lang=eng&id=p17-p20#p17');
 winepress.append(document.createTextNode(' is a separate image of judgment with no assigned place on this timeline.'));
 link(harvestKey, 'Part VII · Wheat, olives and grapes', 'https://docs.google.com/document/d/1RADx9f8KhkFxaGT0FPtZAeN2uGPl16zCjlThn405f_o/edit');
 
-const spanRail = document.getElementById('span-rail');
+const propheticRail = document.getElementById('prophetic-rail');
+const harvestRail = document.getElementById('harvest-rail');
 const bars = [];
-function addSpanBar(span, lane) {
-  const bar = add(spanRail, 'div', '', ['time-span', span.style].filter(Boolean).join(' '));
-  bar.style.setProperty('--lane-position', (4 + lane * 11.25) + '%');
+function addSpanBar(rail, span, lane, laneCount) {
+  const bar = add(rail, 'div', '', ['time-span', span.style].filter(Boolean).join(' '));
+  bar.style.setProperty('--lane-position', ((lane + .5) * 100 / laneCount) + '%');
   bar.style.setProperty('--span-color', span.color);
   bars.push({bar, span, start:document.getElementById('event-' + span.start), end:document.getElementById('event-' + span.end)});
 }
-spanDefinitions.forEach((span, lane) => addSpanBar(span, lane));
-addSpanBar({start:34, end:35, color:spanDefinitions[4].color, style:'follow-on'}, 4);
-harvestDefinitions.forEach((span, lane) => addSpanBar(span, spanDefinitions.length + lane));
+spanDefinitions.forEach((span, lane) => addSpanBar(propheticRail, span, lane, spanDefinitions.length));
+const witnessLane = spanDefinitions.length - 1;
+addSpanBar(propheticRail, {start:34, end:35, color:spanDefinitions[witnessLane].color, style:'follow-on'}, witnessLane, spanDefinitions.length);
+harvestDefinitions.forEach((span, lane) => addSpanBar(harvestRail, span, lane, harvestDefinitions.length));
 
 function positionSpans() {
-  const railTop = spanRail.getBoundingClientRect().top;
+  const railTop = propheticRail.getBoundingClientRect().top;
   for (const {bar, span, start, end} of bars) {
     const from = start.getBoundingClientRect().top;
     const endBounds = end.getBoundingClientRect();
