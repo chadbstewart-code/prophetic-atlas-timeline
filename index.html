@@ -320,6 +320,10 @@ function addEvent(track, event) {
     }
     const links = add(content, 'div', '', 'links');
     link(links, 'Open ' + event.part, event.url);
+    if (event.i === 61) {
+      link(links, 'Read Appendix B · From Adam to Trumpets 2030', 'https://chadbstewart-code.github.io/prophetic-atlas-timeline/appendix-b/');
+      link(links, 'Illustrated Google Doc · manuscript access', 'https://docs.google.com/document/d/1tgEWZV2i7YUFyAr0Yz0oV7yyeWnTDZk3yT3Iblo-uAo');
+    }
     if (event.i === 16) {
       link(links, 'The Work of the Father commences', '#event-50');
       link(links, 'Related event: Babylon’s economic collapse', '#event-59');
