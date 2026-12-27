@@ -90,17 +90,25 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color
 .inline-reference button{padding:0}
 .inline-reference .verse-preview{width:min(28rem,calc(100vw - 2rem));white-space:normal;font-size:.9rem;line-height:1.55}
 
-.prophetic-rail{width:6.75rem}
-.timeline-layout{padding-left:7.1rem}
+.prophetic-rail{width:7.875rem}
+.timeline-layout{padding-left:8.225rem}
 .covenant-midpoint{position:absolute;top:var(--midpoint);left:0;right:0;height:8px;transform:translateY(-50%);background:#ffcb57;border-block:2px solid #fff}
 .week-guide{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0;gap:2px}
 .week-guide a{display:grid;gap:.25rem;padding:.75rem 1rem;background:#e8f1ef;color:#154c59;border-top:4px solid #12566b;font-size:.9rem;text-decoration:none}
 .week-guide a:nth-child(2){border-color:#cc8a12;background:#fbf3df}
 .week-guide a:hover span,.week-guide a:focus-visible span{text-decoration:underline}
 .week-guide strong{font-size:.8rem}
+.enoch-guide{margin:1rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.45rem;background:var(--card)}
+.enoch-guide h3{font-size:1.25rem;margin:0 0 .45rem}
+.enoch-guide ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.4rem;list-style:none;padding:0;margin:.6rem 0}
+.enoch-guide li{border-left:3px solid #70436f;background:#f4ecf4;padding:.45rem .55rem;min-width:0;font-size:.78rem}
+.enoch-guide li strong{font-size:.88rem}
+.enoch-guide li span{display:block;color:var(--muted)}
+.enoch-guide a{font-size:.85rem}
+.enoch-guide .enoch-sources{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
 @media(max-width:580px){
-  .prophetic-rail{width:4.25rem}
-  .timeline-layout{padding-left:4.5rem}
+  .prophetic-rail{width:4.9rem}
+  .timeline-layout{padding-left:5.15rem}
   .week-guide{grid-template-columns:1fr}
   .week-guide a{grid-template-columns:6rem 1fr;align-items:center;padding:.55rem;border-top:0;border-left:4px solid #12566b}
   .week-guide a:nth-child(2){border-left-color:#cc8a12}
@@ -110,7 +118,7 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color
 <body>
 <header><div class="wrap"><div class="subtitle">2017–2034 · Manuscript chronology</div><h1>The Prophetic Atlas</h1><p>Select an event to read the manuscript passage. Future dates are working hypotheses. Where events may overlap, the timeline shows the known sequence within each track.</p></div></header>
 <main class="wrap">
-<nav aria-label="Jump to a period"><a href="#signs">Preparatory signs</a><a href="#seal">The Seventh Seal</a><a href="#gathering">Witness &amp; gathering</a><a href="#feasts">Jerusalem &amp; the fall feasts</a><a href="#harvest-seasons">Harvest seasons</a></nav>
+<nav aria-label="Jump to a period"><a href="#signs">Preparatory signs</a><a href="#seal">The Seventh Seal</a><a href="#gathering">Witness &amp; gathering</a><a href="#feasts">Jerusalem &amp; the fall feasts</a><a href="#enochian-years">Enochian years</a><a href="#harvest-seasons">Harvest seasons</a></nav>
 <section id="span-key" class="span-key" aria-labelledby="span-heading"></section>
 <section id="harvest-seasons" class="span-key" aria-labelledby="harvest-heading"></section>
 <div id="timeline-layout" class="timeline-layout">
@@ -400,6 +408,7 @@ openEventFromLink();
 
 const spanDefinitions = [
   {label:'Daniel’s seven-year covenant', barLabel:'Covenant · 7 years', dates:'Oct 2, 2027 to Sep 23, 2034 · proposed midpoint Apr 13, 2031', start:62, midpoint:18, end:45, color:'#12566b', style:'covenant'},
+  {label:'Enochian-year correlation · 7 × 364 days', barLabel:'Enochian · 2,548 days', dates:'Oct 2, 2027 to Sep 23, 2034 · 2,548 elapsed days · no intercalation assumed', start:62, end:45, color:'#70436f', style:'enochian'},
   {label:'Daniel · 2,300 days', barLabel:'2,300 days', dates:'Dec 26, 2024 to Apr 13, 2031 · inclusive', start:6, end:18, color:'#326d57'},
   {label:'Daniel · 1,290 days', barLabel:'1,290 days', dates:'Oct 1, 2027 to Apr 13, 2031 · elapsed', start:7, end:18, color:'#825a25'},
   {label:'Daniel · 1,260 days of later conflict', barLabel:'1,260 days · Daniel', dates:'Apr 13, 2031 to Sep 23, 2034 · inclusive', start:18, end:45, color:'#514ca0'},
@@ -424,6 +433,32 @@ for (const [id, date, label] of [[62,'2 Oct 2027','Covenant confirmed'],[18,'13 
   add(stop, 'span', label);
 }
 link(spanKey, 'Appendix A · Chronology and counting conventions', 'https://docs.google.com/document/d/1CirtBE6jhmFgyxy-Whw0UnR5SUBog31jeg75vo1Z4tQ/edit');
+const enochGuide = add(spanKey, 'section', '', 'enoch-guide');
+enochGuide.id = 'enochian-years';
+add(enochGuide, 'h3', 'Seven 364-day years · Sabbath anniversaries');
+add(enochGuide, 'p', 'A separate purple tracking line runs from the proposed covenant confirmation to the proposed Mount of Olives deliverance. Each anniversary is exactly 364 elapsed days later and falls on Saturday. The fixed Hebrew calendar feast dates below use their civil daytime dates, not the previous sunset.');
+const enochList = add(enochGuide, 'ol');
+for (const [years, date, feast, eventId] of [
+  [0,'2 Oct 2027','Trumpets · 1 Tishri · covenant',62],
+  [1,'30 Sep 2028','Atonement · 10 Tishri',null],
+  [2,'29 Sep 2029','Tabernacles · 20 Tishri',null],
+  [3,'28 Sep 2030','Trumpets · 1 Tishri · proposed 6,000 years',61],
+  [4,'27 Sep 2031','Atonement · 10 Tishri',null],
+  [5,'25 Sep 2032','Tabernacles · 20 Tishri',null],
+  [6,'24 Sep 2033','Trumpets · 1 Tishri',null],
+  [7,'23 Sep 2034','Atonement · 10 Tishri · Olivet',45]
+]) {
+  const item = add(enochList, 'li');
+  const label = (years === 0 ? 'Start' : 'Year ' + years) + ' · ' + date;
+  if (eventId) link(add(item, 'strong'), label, '#event-' + eventId);
+  else add(item, 'strong', label);
+  add(item, 'span', feast);
+  add(item, 'span', (years * 364).toLocaleString('en-US') + ' elapsed days');
+}
+add(enochGuide, 'p', 'Appendix B already records 2,548 elapsed / 2,549 inclusive days: 1,290 + 1,260 − 1 = 2,549 inclusive, with April 13, 2031 shared by both phases. Seven uninterrupted 364-day years give the same 2,548 elapsed days; the civil anniversary of seven Gregorian years is nine days later. This mathematical correlation is an Atlas hypothesis, not a verified attribution to Pratt or Pickering, and no intercalary adjustments are assumed. The feast alignments do not establish future events.');
+const enochSources = add(enochGuide, 'div', '', 'enoch-sources');
+link(enochSources, 'Appendix B · §8, Checking the civil days', 'https://docs.google.com/document/d/1Fm73escJUuDJ5_12CkZ9KGBSgO-jk5afKpPK2TtbH00');
+link(enochSources, 'Pickering commentary · Trumpets to Atonement', 'https://www.youtube.com/watch?v=rbfRwV9zy1o&t=694s');
 
 const harvestDefinitions = [
   {label:'Barley · Firstfruits to Shavuot', barLabel:'Barley harvest', dates:'Sunset Apr 13 to the June 1–2, 2031 Day 50 window · Atlas count', start:18, end:29, color:'#946403'},
