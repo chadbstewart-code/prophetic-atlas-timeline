@@ -329,6 +329,8 @@ function addEvent(track, event) {
     if (event.i === 58) {
       const study = add(content, 'section', '', 'record-study');
       add(study, 'h3', 'Three records, no fixed order');
+      add(study, 'p', 'In Isaiah Class 1, Rhonda Pickering considers all three when asking which words the servant might bring forth. She also mentions the brass plates and other books. Her list allows several records to contribute to the same work without requiring them to appear together.');
+      link(add(study, 'div', '', 'links'), 'All three in one discussion · Isaiah Class 1 · 18:13', 'https://youtu.be/tHj8EF0PK6Y?t=1093');
       const record = (title, text, sources) => {
         const item = add(study, 'details');
         add(item, 'summary', title);
